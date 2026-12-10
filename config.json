@@ -1,0 +1,13 @@
+{
+  "ativo": true,
+  "origens": ["Pedro Nolasco"],
+  "destinos": ["Colatina"],
+  "datas": [],
+  "periodo": "Diurna",
+  "qtd": 1,
+  "intervalo_min": 60,
+  "hora_ini": 0,
+  "hora_fim": 24,
+  "avisar_celular": true,
+  "repetir_aviso": false
+}
