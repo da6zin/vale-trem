@@ -11,7 +11,8 @@ import time
 import urllib.request
 from pathlib import Path
 
-from vale import URL, LoginErro, _norm, diagnostico, foto, garantir_login, verificar_um
+import vale as vale_mod
+from vale import URL, LoginErro, _norm, diagnostico, entrar, foto, garantir_login, verificar_um
 
 RAIZ = Path(__file__).resolve().parent.parent
 CONFIG = RAIZ / "config.json"
@@ -146,10 +147,18 @@ def rodar(cfg, estado):
                 for i, it in enumerate(fila):
                     carimbo = time.strftime("%Y%m%d_%H%M%S") + f"_{i + 1}"
                     cod, msg = verificar_um(page, {**it, "periodo": it["periodo"]}, carimbo)
+                    if cod == "LOGIN":          # a Vale pediu login de novo: entra outra vez e tenta so mais uma vez
+                        try:
+                            entrar(page, email, senha)
+                            cod, msg = verificar_um(page, {**it, "periodo": it["periodo"]}, carimbo + "r")
+                        except Exception as e:       # noqa: BLE001
+                            diag = getattr(e, "diag", None) or diagnostico(page, (email, senha))
+                            login.update(ok=False, erro="A sessão caiu e não consegui entrar de novo.", diag=diag)
+                            break
                     if cod == "ERRO":          # uma segunda tentativa, o site as vezes engasga
                         cod, msg = verificar_um(page, {**it, "periodo": it["periodo"]}, carimbo + "b")
                     if cod == "LOGIN":
-                        login.update(ok=False, erro="A sessão caiu no meio da rodada.")
+                        login.update(ok=False, erro="A sessão caiu no meio da rodada.", diag=vale_mod.ULTIMO_DIAG)
                         try:
                             SESSAO.unlink()
                         except OSError:
