@@ -12,7 +12,7 @@ Nada compra sozinho. O número do cartão fica **criptografado só no celular** 
    - **Público** = minutos de servidor ilimitados (recomendado). Os segredos continuam escondidos, mas a lista de viagens que você vigia e os resultados ficam visíveis.
    - **Privado** = só 2000 minutos grátis por mês. De hora em hora com várias pesquisas pode estourar; nesse caso aumente o intervalo no app para 2 ou 3 horas.
 2. **Crie um token** (GitHub → Settings → Developer settings → Fine-grained tokens) só para esse repositório, com: *Contents: leitura e escrita*, *Workflows: escrita*, *Actions: escrita*, *Metadata: leitura*. Guarde o token só para você.
-3. **Envie estes arquivos:** na pasta, rode `python publicar.py` e responda o nome do repositório e o token. Ele sobe tudo, inclusive a pasta `.github`.
+3. **Envie estes arquivos:** na pasta, rode `python publicar.py` e responda o nome do repositório e o token. Ele sobe tudo e coloca os arquivos da pasta `workflows` em `.github/workflows` (onde o GitHub procura as tarefas automáticas).
 4. **Crie os segredos:** no repositório → Settings → Secrets and variables → Actions → *New repository secret*:
    - `VALE_EMAIL` — o e-mail da sua conta no site do Trem de Passageiros (não o "Sou empregado").
    - `VALE_SENHA` — a senha dessa conta.
@@ -27,8 +27,8 @@ A Vale pode recusar o login vindo do servidor (captcha, código por e-mail ou bl
 ## O que mexe onde
 - `config.json` — o que vigiar (o app edita pelo botão *Salvar no servidor*).
 - `estado.json` — último resultado (o servidor escreve, o app lê).
-- `servidor/verificar.py` — o verificador (Playwright). `.github/workflows/verificar.yml` — a agenda de hora em hora.
-- `android/` — o app. `.github/workflows/apk.yml` — compila o APK no GitHub.
+- `servidor/verificar.py` — o verificador (Playwright). `workflows/verificar.yml` — a agenda de hora em hora.
+- `android/` — o app. `workflows/apk.yml` — compila o APK no GitHub.
 
 ## Limites que você precisa saber
 - O GitHub atrasa agendamentos; de hora em hora costuma variar de alguns minutos a meia hora.
