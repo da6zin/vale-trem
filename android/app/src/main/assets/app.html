@@ -116,6 +116,11 @@ details summary{cursor:pointer;color:var(--acc);font-weight:600;padding:4px 0}
   <div class="card">
     <h2>Passageiros</h2>
     <div id="listaPass" class="mut">—</div>
+    <details style="margin-top:8px"><summary>📥 Importar passageiros (colar lista)</summary>
+      <div class="mut" style="margin:6px 0">Um por linha: <b>nome ; cpf ; nascimento ; rg ; telefone</b>. Linhas com # ou sem CPF são ignoradas. Quem já existe (mesmo CPF) é atualizado. O texto colado não é guardado em lugar nenhum além do cofre do celular.</div>
+      <textarea id="p_import" rows="7" autocomplete="off" spellcheck="false" style="width:100%"></textarea>
+      <button class="b" id="btnImportarPass" style="margin-top:8px">Importar para o cofre</button>
+    </details>
     <details style="margin-top:8px"><summary id="passTitulo">+ Novo passageiro</summary>
       <label>Nome completo</label><input id="p_nome" autocomplete="off">
       <label>CPF</label><input id="p_cpf" inputmode="numeric" autocomplete="off">
@@ -266,7 +271,14 @@ async function atualizarEstado() {
     const lin = [];
     lin.push('Última verificação: ' + (e.ultima_rodada ? quando(e.ultima_rodada) : 'ainda não rodou'));
     if (e.situacao && e.situacao !== 'rodou') lin.push('Servidor: ' + e.situacao);
-    if (e.login) lin.push(e.login.ok ? 'Login na Vale: ✅ ok' : 'Login na Vale: ❌ ' + e.login.erro);
+    if (e.login) {
+      lin.push(e.login.ok ? 'Login na Vale: ✅ ok' : 'Login na Vale: ❌ ' + e.login.erro);
+      var dg = e.login.diag;
+      if (!e.login.ok && dg) {
+        if (dg.titulo || dg.url) lin.push('Tela onde parou: ' + (dg.titulo || '') + ' (' + (dg.url || '') + ')');
+        if (dg.texto) lin.push('A tela dizia: ' + dg.texto.slice(0, 220));
+      }
+    }
     $('#status').textContent = lin.join('\n'); $('#status').style.whiteSpace = 'pre-line';
     const box = $('#resultados'); box.replaceChildren();
     const rs = e.resultados || [];
@@ -323,6 +335,23 @@ function desenharPass() {
 }
 function limparPass() { editando = -1; ['#p_nome', '#p_cpf', '#p_nasc', '#p_rg', '#p_tel'].forEach(s => $(s).value = ''); $('#passTitulo').textContent = '+ Novo passageiro'; }
 $('#btnLimparPass').onclick = limparPass;
+$('#btnImportarPass').onclick = async () => {
+  const linhas = $('#p_import').value.split(/\r?\n/);
+  let novos = 0, atualizados = 0, ignorados = 0;
+  for (const bruta of linhas) {
+    const l = bruta.trim();
+    if (!l || l.startsWith('#')) continue;
+    const c = l.split(';').map(s => s.trim());
+    const p = { nome: c[0] || '', cpf: (c[1] || '').replace(/\D/g, ''), nascimento: c[2] || '', rg: (c[3] || '').replace(/\D/g, ''), telefone: (c[4] || '').replace(/\D/g, '') };
+    if (!p.nome || p.cpf.length !== 11 || !/^\d{2}\/\d{2}\/\d{4}$/.test(p.nascimento)) { ignorados++; continue; }
+    if (p.rg === p.cpf) p.rg = '';
+    const i = dadosPass.lista.findIndex(x => x.cpf === p.cpf);
+    if (i >= 0) { dadosPass.lista[i] = p; atualizados++; } else { dadosPass.lista.push(p); novos++; }
+  }
+  if (!novos && !atualizados) return toast('Nenhum passageiro válido no texto (' + ignorados + ' linha(s) ignorada(s)).', 5000);
+  await gravarPass(); desenharPass(); $('#p_import').value = '';
+  toast('Importados: ' + novos + ' novo(s), ' + atualizados + ' atualizado(s), ' + ignorados + ' ignorado(s) ✅', 6000);
+};
 $('#btnSalvarPass').onclick = async () => {
   const p = { nome: $('#p_nome').value.trim(), cpf: $('#p_cpf').value.replace(/\D/g, ''), nascimento: $('#p_nasc').value.trim(), rg: $('#p_rg').value.replace(/\D/g, ''), telefone: $('#p_tel').value.replace(/\D/g, '') };
   if (!p.nome || p.cpf.length !== 11 || !/^\d{2}\/\d{2}\/\d{4}$/.test(p.nascimento)) return toast('Confira: nome, CPF (11 números) e nascimento dd/mm/aaaa.');
@@ -374,7 +403,17 @@ $('#btnApagarCartao').onclick = () => { if (confirm('Apagar o cartão do cofre?'
 function desenharAtalhos() {
   const box = $('#listaAtal'); box.replaceChildren(); const nomes = lsGet('atalhos', []);
   if (!nomes.length) box.textContent = 'Nenhum atalho extra.';
-  nomes.forEach(n => { const d = el('div', { className: 'pass' }); d.append(el('span', { textContent: '@' + n })); const x = el('button', { className: 'b d', textContent: '🗑' }); x.onclick = () => { N.apagar('at_' + n); lsSet('atalhos', lsGet('atalhos', []).filter(y => y !== n)); desenharAtalhos(); }; d.append(x); box.append(d); });
+  nomes.forEach(n => {
+    let valor = ''; try { const r = JSON.parse(N.ler('at_' + n)); if (r.s === 'ok') valor = r.v; } catch (e) { }
+    const d = el('div', { className: 'pass' });
+    d.append(el('span', { textContent: '@' + n + '  →  ' + (valor.length > 40 ? valor.slice(0, 40) + '…' : valor || '(vazio)') }));
+    const bs = el('span');
+    const e = el('button', { className: 'b s', textContent: '✏', style: 'margin-right:6px' });
+    e.onclick = () => { $('#s_nome').value = n; $('#s_texto').value = valor; toast('Edite o texto e toque em Salvar atalho.'); };
+    const x = el('button', { className: 'b d', textContent: '🗑' });
+    x.onclick = () => { if (!confirm('Apagar o atalho @' + n + '?')) return; N.apagar('at_' + n); lsSet('atalhos', lsGet('atalhos', []).filter(y => y !== n)); desenharAtalhos(); };
+    bs.append(e, x); d.append(bs); box.append(d);
+  });
 }
 $('#btnAddAtal').onclick = async () => {
   const n = $('#s_nome').value.trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, ''); const t = $('#s_texto').value;
