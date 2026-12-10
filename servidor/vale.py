@@ -8,6 +8,7 @@ from pathlib import Path
 
 URL = "https://tremdepassageiros.vale.com"
 PASTA_LOGS = Path(__file__).resolve().parent / "logs"
+ULTIMO_DIAG = {}
 MESES_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
             "setembro", "outubro", "novembro", "dezembro"]
 
@@ -147,9 +148,11 @@ def verificar_um(page, cfg, carimbo):
     try:
         page.goto(URL, wait_until="domcontentloaded", timeout=45000)
         try:
-            page.get_by_text("Compra de Passagens").first.wait_for(state="visible", timeout=25000)
+            page.get_by_text("Compra de Passagens").first.wait_for(state="visible", timeout=40000)
         except Exception:       # noqa: BLE001
             foto(page, carimbo + "_login")
+            global ULTIMO_DIAG
+            ULTIMO_DIAG = diagnostico(page)
             return "LOGIN", "O monitor não está logado no site da Vale. Clique em 'Entrar na conta'."
         try:
             page.get_by_role("button", name=re.compile("Limpar Seleções")).first.click(timeout=2000)
