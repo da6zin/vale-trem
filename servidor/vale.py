@@ -237,9 +237,23 @@ def verificar_um(page, cfg, carimbo):
         for classe in ("Econômico", "Executivo"):
             etapa = f"conferir a classe {classe}"
             if not selecionar_classe(page, classe):
+                # Sem abas de classe (ex.: trem noturno): confere o que esta na tela mesmo assim.
                 foto(page, f"{carimbo}_{classe}_naotrocou")
-                resumo.append(f"{classe}: não consegui abrir esta classe")
-                incerto.append(classe)
+                try:
+                    texto_tela = page.inner_text("body")
+                except Exception:       # noqa: BLE001
+                    texto_tela = ""
+                cores = contar_assentos(page)
+                if cores.get("livre", 0) > 0:
+                    resumo.append(f"{classe}: {cores['livre']} livre(s) (classe não identificada na tela)")
+                    achou.append(classe)
+                elif "Não há assentos disponíveis" in texto_tela:
+                    resumo.append(f"{classe}: sem assentos")
+                elif cores:
+                    resumo.append(f"{classe}: só ocupados/indisponíveis na tela")
+                else:
+                    resumo.append(f"{classe}: não consegui abrir esta classe")
+                    incerto.append(classe)
                 continue
             time.sleep(1.0)
             sem_msg = page.get_by_text(f"Não há assentos disponíveis para a classe {classe}").count() > 0
