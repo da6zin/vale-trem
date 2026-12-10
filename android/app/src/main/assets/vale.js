@@ -92,7 +92,54 @@
   }, true);
   window.__desbloqueado = function () {
     if (pendente) { var el = pendente; pendente = null; expandirEm(el); }
+    if (window.__cartaoDesbloqueado) window.__cartaoDesbloqueado();
   };
+
+  // ---------------------------------------------------------------- cartão: preenche sozinho na tela de pagamento
+  // Só o NÚMERO (e o nome do titular, se você tiver salvo o atalho @titular). Validade e CVV são sempre com você.
+  var RE_NUM = /cc-?number|card-?number|numero.{0,12}cart|n[uú]mero.{0,12}cart|cart[aã]o.{0,12}n[uú]mero/i;
+  var RE_NOME = /cc-?name|card-?holder|titular|nome.{0,12}cart/i;
+  var RE_VALCVV = /cc-?exp|validade|vencimento|cc-?csc|cvv|cvc|c[oó]digo.{0,12}seguran/i;
+  var feitos = new WeakSet(), cartaoPendente = null, cartaoMsg = false;
+  function pistas(e) {
+    return [e.getAttribute('autocomplete'), e.name, e.id, e.getAttribute('placeholder'), e.getAttribute('aria-label')].join(' ');
+  }
+  async function preencherCartao(el) {
+    var r = ch(V.expandir(N, '@numcart'));
+    if (r.s === 'lock') {
+      cartaoPendente = el;
+      if (!cartaoMsg) { cartaoMsg = true; log('Confirme o PIN ou a digital para preencher o número do cartão.', 'warn'); }
+      V.desbloquear(N);
+      return;
+    }
+    if (r.s !== 'ok' || !r.v) { feitos.add(el); return; }
+    feitos.add(el);
+    cartaoPendente = null;
+    setValor(el, r.v);
+    var campos = Array.prototype.slice.call(document.querySelectorAll('input')).filter(visivel);
+    var nome = campos.filter(function (e) { return RE_NOME.test(pistas(e)) && !e.value; })[0];
+    if (nome) {
+      var t = ch(V.expandir(N, '@titular'));
+      if (t.s === 'ok' && t.v) setValor(nome, t.v);
+    }
+    var resto = campos.filter(function (e) { return RE_VALCVV.test(pistas(e)) && !e.value; })[0];
+    if (resto) resto.focus();
+    log('💳 Número do cartão preenchido. Digite a validade e o CVV e finalize o pagamento.', 'ok');
+  }
+  window.__cartaoDesbloqueado = function () {
+    if (cartaoPendente) { var el = cartaoPendente; cartaoPendente = null; cartaoMsg = false; preencherCartao(el); }
+  };
+  setInterval(function () {
+    var campos = document.querySelectorAll('input');
+    for (var i = 0; i < campos.length; i++) {
+      var e = campos[i];
+      if (!feitos.has(e) && visivel(e) && !e.value && e.type !== 'password' && RE_NUM.test(pistas(e))) {
+        if (cartaoPendente === e) return;
+        preencherCartao(e);
+        return;
+      }
+    }
+  }, 1200);
 
   // ---------------------------------------------------------------- preencher a compra
   var rodando = false;
@@ -268,7 +315,7 @@
       });
       await passo('Dados do passageiro da IDA', function () { return preencherPassageiro(p, cfg.email, 0); });
       if (iv) await passo('Dados do passageiro da VOLTA', function () { return preencherPassageiro(p, cfg.email, 1); });
-      log('✔ Pronto! Escolha o(s) assento(s) e siga para o pagamento. No cartão, digite @numcart.', 'ok');
+      log('✔ Pronto! Escolha o(s) assento(s) e siga para o pagamento. O número do cartão é preenchido sozinho (ou digite @numcart).', 'ok');
       log('Atenção: o site tem um contador "Expira em" para segurar os assentos.', 'warn');
       try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { }
     } catch (e) {
