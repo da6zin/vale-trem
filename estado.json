@@ -1,12 +1,92 @@
 {
- "ultima_rodada": "2026-12-10T02:54:30-03:00",
- "verificado_em": "2026-12-10T02:54:30-03:00",
+ "ultima_rodada": "2026-12-10T03:05:48-03:00",
+ "verificado_em": "2026-12-10T03:05:48-03:00",
  "situacao": "rodou",
  "login": {
-  "ok": false,
+  "ok": true,
   "como": "login",
-  "erro": "A sessão caiu no meio da rodada."
+  "erro": ""
  },
- "resultados": [],
- "aviso_login": "2026-12-10T02:26:42-03:00"
+ "resultados": [
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-10T03:02:50-03:00"
+  },
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "ERRO",
+   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
+   "quando": "2026-12-10T03:03:18-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-10T03:03:39-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "ERRO",
+   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
+   "quando": "2026-12-10T03:04:07-03:00"
+  },
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-10T03:04:29-03:00"
+  },
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-10T03:05:04-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-10T03:05:26-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-10T03:05:48-03:00"
+  }
+ ]
 }
