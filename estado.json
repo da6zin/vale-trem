@@ -1,11 +1,11 @@
 {
- "ultima_rodada": "2026-12-10T02:34:30-03:00",
- "verificado_em": "2026-12-10T02:34:30-03:00",
+ "ultima_rodada": "2026-12-10T02:54:30-03:00",
+ "verificado_em": "2026-12-10T02:54:30-03:00",
  "situacao": "rodou",
  "login": {
   "ok": false,
-  "como": "",
-  "erro": "Falha ao entrar: Locator.wait_for: Timeout 20000ms exceeded."
+  "como": "login",
+  "erro": "A sessão caiu no meio da rodada."
  },
  "resultados": [],
  "aviso_login": "2026-12-10T02:26:42-03:00"
