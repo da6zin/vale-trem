@@ -1,0 +1,87 @@
+name: Verificar passagens
+
+on:
+  schedule:
+    - cron: "17 * * * *"          # todo hora, no minuto 17 (o script decide se ja passou o seu intervalo)
+  workflow_dispatch:               # botao "Verificar agora" do app
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verificar
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Decidir se roda agora (barato, sem navegador)
+        id: chk
+        run: python servidor/verificar.py --checar >> "$GITHUB_OUTPUT"
+
+      - name: Instalar o Playwright
+        if: steps.chk.outputs.rodar == 'true'
+        run: pip install -r servidor/requirements.txt
+
+      - name: Guardar navegadores entre as rodadas
+        if: steps.chk.outputs.rodar == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.47.0-chromium
+
+      - name: Instalar o Chromium
+        if: steps.chk.outputs.rodar == 'true'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Restaurar o login da Vale
+        if: steps.chk.outputs.rodar == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: servidor/sessao.json
+          key: vale-sessao-${{ github.run_id }}
+          restore-keys: vale-sessao-
+
+      - name: Verificar
+        if: steps.chk.outputs.rodar == 'true'
+        env:
+          VALE_EMAIL: ${{ secrets.VALE_EMAIL }}
+          VALE_SENHA: ${{ secrets.VALE_SENHA }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python servidor/verificar.py
+
+      - name: Guardar o login da Vale
+        if: steps.chk.outputs.rodar == 'true' && always()
+        uses: actions/cache/save@v4
+        with:
+          path: servidor/sessao.json
+          key: vale-sessao-${{ github.run_id }}
+
+      - name: Prints de erro (para eu calibrar)
+        if: steps.chk.outputs.rodar == 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: servidor/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Publicar o resultado
+        if: always()
+        run: |
+          git config user.name "vale-monitor"
+          git config user.email "vale-monitor@users.noreply.github.com"
+          git add estado.json
+          if ! git diff --cached --quiet; then
+            git commit -m "estado: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash || true
+            git push || (git pull --rebase --autostash && git push)
+          fi
