@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Trem Vale</title>
+<style>
+:root{--bg:#0b1620;--card:#13222f;--card2:#1b2f3f;--txt:#e9f1f6;--mut:#8fa3b3;--acc:#f4b51e;--ver:#00a392;--ok:#3ecf8e;--err:#ff6b6b;--warn:#ffd166}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 0}
+h1{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h1 small{color:var(--mut);font-weight:normal;font-size:12px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav button{flex:1;min-width:76px;padding:9px 6px;border:0;border-radius:10px;background:var(--card);color:var(--mut);font-weight:600;font-size:13px}
+nav button.on{background:var(--ver);color:#fff}
+main{padding:8px 12px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border-radius:14px;padding:12px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--acc)}
+.mut{color:var(--mut);font-size:13px}
+label{display:block;margin:8px 0 3px;color:var(--mut);font-size:13px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--card2);background:var(--bg);color:var(--txt);font-size:15px}
+input[type=checkbox]{width:auto}
+button.b{padding:11px 14px;border:0;border-radius:10px;background:var(--ver);color:#fff;font-weight:700;font-size:14px}
+button.b.s{background:var(--card2);color:var(--txt)}
+button.b.a{background:var(--acc);color:#111}
+button.b.d{background:#6b2b2b}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{padding:6px 10px;border-radius:16px;background:var(--card2);color:var(--txt);font-size:13px;border:1px solid transparent}
+.chip.on{background:var(--ver);color:#fff}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;padding:9px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-weight:600}
+.seg button.on{background:var(--ver);color:#fff}
+.res{border-left:4px solid var(--card2);padding:8px 10px;margin:6px 0;background:var(--bg);border-radius:8px}
+.res.COM_LUGAR{border-color:var(--ok)}.res.SEM_VENDA{border-color:var(--warn)}.res.ERRO,.res.LOGIN{border-color:var(--err)}
+.res b{display:block}
+.tag{font-size:11px;padding:2px 7px;border-radius:9px;background:var(--card2);margin-left:6px}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.toggle input{width:22px;height:22px}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;padding:12px;border-radius:12px;background:#243b4d;color:#fff;display:none;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+details summary{cursor:pointer;color:var(--acc);font-weight:600;padding:4px 0}
+.pass{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--card2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚆 Trem Vale <small id="ver">v1.0</small></h1>
+  <nav id="nav">
+    <button data-t="mon" class="on">📡 Monitor</button>
+    <button data-t="comp">🎫 Comprar</button>
+    <button data-t="atal">🔐 Atalhos</button>
+    <button data-t="opc">⚙ Opções</button>
+  </nav>
+</header>
+<main>
+
+<!-- ================= MONITOR ================= -->
+<section id="mon" class="on">
+  <div class="card">
+    <h2>Situação do servidor</h2>
+    <div id="status" class="mut">Carregando…</div>
+    <div class="row" style="margin-top:10px">
+      <button class="b" id="btnAgora">🔄 Verificar agora</button>
+      <button class="b s" id="btnAtualizar">↻ Atualizar</button>
+    </div>
+  </div>
+  <div class="card"><h2>Resultados</h2><div id="resultados" class="mut">—</div></div>
+
+  <div class="card">
+    <h2>O que vigiar</h2>
+    <div class="toggle"><span>Monitor ligado</span><input type="checkbox" id="c_ativo"></div>
+    <details open><summary>Origens</summary><div class="chips" id="c_origens"></div></details>
+    <details><summary>Destinos</summary><div class="chips" id="c_destinos"></div></details>
+    <label>Dias (a data da ida)</label>
+    <div class="row"><input type="date" id="c_novadata"><button class="b s" id="btnAddData" style="flex:0 0 auto">+ Adicionar</button></div>
+    <div class="chips" id="c_datas"></div>
+    <label>Período</label>
+    <div class="seg" id="c_periodo"><button data-v="Diurna">☀ Diurno</button><button data-v="Noturna">🌙 Noturno</button><button data-v="Ambos">Os dois</button></div>
+    <label>Quantas passagens</label>
+    <select id="c_qtd"></select>
+    <label>Verificar a cada</label>
+    <select id="c_intervalo">
+      <option value="60">1 hora</option><option value="120">2 horas</option><option value="180">3 horas</option>
+      <option value="360">6 horas</option><option value="720">12 horas</option><option value="1440">1 vez por dia</option>
+    </select>
+    <label>Só verificar entre (horário de Brasília)</label>
+    <div class="row"><select id="c_ini"></select><select id="c_fim"></select></div>
+    <div class="toggle"><span>Avisar no celular quando tiver lugar</span><input type="checkbox" id="c_aviso"></div>
+    <div class="toggle"><span>Repetir o aviso a cada rodada</span><input type="checkbox" id="c_repetir"></div>
+    <button class="b a" id="btnSalvarCfg" style="width:100%;margin-top:8px">💾 Salvar no servidor</button>
+    <div class="mut" style="margin-top:6px">O servidor roda de hora em hora no GitHub e respeita o intervalo e as horas que você escolheu.</div>
+  </div>
+</section>
+
+<!-- ================= COMPRAR ================= -->
+<section id="comp">
+  <div class="card">
+    <h2>Viagem</h2>
+    <div class="seg" id="v_tipo"><button data-v="ida">Só ida</button><button data-v="ida_volta">Ida e volta</button></div>
+    <label>Origem</label><select id="v_origem"></select>
+    <label>Destino</label><select id="v_destino"></select>
+    <label>Data da ida</label><input type="date" id="v_dataida">
+    <label>Período da ida</label>
+    <div class="seg" id="v_perida"><button data-v="Diurna">☀ Diurno</button><button data-v="Noturna">🌙 Noturno</button></div>
+    <div id="v_voltabox">
+      <label>Data da volta</label><input type="date" id="v_datavolta">
+      <label>Período da volta</label>
+      <div class="seg" id="v_pervolta"><button data-v="Diurna">☀ Diurno</button><button data-v="Noturna">🌙 Noturno</button></div>
+    </div>
+    <label>Passageiro</label><select id="v_pass"></select>
+    <button class="b a" id="btnComprar" style="width:100%;margin-top:12px">🚆 Abrir a Vale e preencher</button>
+    <div class="mut" style="margin-top:8px">1) Entre na sua conta (só na primeira vez). 2) Vá em <b>Compra de Passagens</b>. 3) Toque em <b>▶ Preencher</b> na barra de baixo. O app preenche até a escolha de assentos; <b>assento e pagamento são com você</b>. No cartão, digite <b>@numcart</b>.</div>
+  </div>
+  <div class="card">
+    <h2>Passageiros</h2>
+    <div id="listaPass" class="mut">—</div>
+    <details style="margin-top:8px"><summary id="passTitulo">+ Novo passageiro</summary>
+      <label>Nome completo</label><input id="p_nome" autocomplete="off">
+      <label>CPF</label><input id="p_cpf" inputmode="numeric" autocomplete="off">
+      <label>Nascimento (dd/mm/aaaa)</label><input id="p_nasc" inputmode="numeric" autocomplete="off">
+      <label>RG (vazio = usa o CPF)</label><input id="p_rg" autocomplete="off">
+      <label>Telefone (vazio = o padrão)</label><input id="p_tel" inputmode="numeric" autocomplete="off">
+      <div class="row" style="margin-top:10px"><button class="b" id="btnSalvarPass">Salvar passageiro</button><button class="b s" id="btnLimparPass">Limpar</button></div>
+    </details>
+    <label>E-mail padrão (o site exige)</label><input id="d_email" type="email" autocomplete="off">
+    <label>Telefone padrão (só números, com DDD)</label><input id="d_tel" inputmode="numeric" autocomplete="off">
+    <button class="b s" id="btnSalvarPadrao" style="margin-top:8px">Salvar padrões</button>
+    <div class="mut" style="margin-top:6px">Os dados dos passageiros ficam criptografados só neste celular.</div>
+  </div>
+</section>
+
+<!-- ================= ATALHOS ================= -->
+<section id="atal">
+  <div class="card">
+    <h2>💳 Cartão (@numcart)</h2>
+    <div id="cartaoEstado" class="mut">—</div>
+    <label>Número do cartão</label>
+    <input id="a_cartao" inputmode="numeric" autocomplete="off" placeholder="só os números">
+    <div class="row" style="margin-top:10px"><button class="b" id="btnGuardarCartao">🔒 Guardar no cofre</button><button class="b d" id="btnApagarCartao">Apagar</button></div>
+    <div class="mut" style="margin-top:8px">Fica criptografado só neste celular e só abre depois do seu PIN, padrão ou digital. Nada vai para o GitHub nem para servidor. <b>CVV e validade você digita na hora</b>; eles nunca são guardados.</div>
+    <div class="mut" style="margin-top:6px">Como usar: no site da Vale (aba 🚆), digite <b>@numcart</b> no campo do cartão e ele vira o número.</div>
+  </div>
+  <div class="card">
+    <h2>Outros atalhos</h2>
+    <div id="listaAtal" class="mut">—</div>
+    <label>Nome do atalho (sem o @)</label><input id="s_nome" autocomplete="off" placeholder="email">
+    <label>Vira este texto</label><input id="s_texto" autocomplete="off">
+    <button class="b" id="btnAddAtal" style="margin-top:8px">Salvar atalho</button>
+    <div class="mut" style="margin-top:6px">Ex.: @email, @cpf, @tel. Funcionam nos campos do site da Vale.</div>
+  </div>
+</section>
+
+<!-- ================= OPÇÕES ================= -->
+<section id="opc">
+  <div class="card">
+    <h2>Conexão com o servidor (GitHub)</h2>
+    <label>Repositório (usuario/nome)</label><input id="o_repo" autocomplete="off" placeholder="seuuser/vale-trem">
+    <label>Token do GitHub</label><input id="o_token" type="password" autocomplete="off" placeholder="cole aqui (fica criptografado)">
+    <button class="b" id="btnSalvarConexao" style="margin-top:8px;width:100%">Salvar e testar</button>
+    <div class="mut" style="margin-top:6px">O token só precisa de acesso a este repositório: Contents (leitura e escrita) e Actions (escrita).</div>
+  </div>
+  <div class="card">
+    <h2>Aviso no celular (ntfy)</h2>
+    <label>Seu topic do ntfy</label><input id="o_ntfy" autocomplete="off">
+    <div class="row" style="margin-top:8px"><button class="b" id="btnSalvarNtfy">Salvar</button><button class="b s" id="btnTestarNtfy">Mandar teste</button></div>
+    <div class="mut" style="margin-top:6px">Instale o app <b>ntfy</b> e assine o mesmo topic. Use o mesmo valor no segredo NTFY_TOPIC do GitHub.</div>
+  </div>
+  <div class="card"><h2>Sobre</h2><div class="mut">O app não compra nada sozinho: ele preenche e você finaliza. Verificação feita de hora em hora no servidor, sem precisar do PC ligado.</div></div>
+</section>
+</main>
+<div id="toast"></div>
+
+<script>
+const N = window.Nativo;
+const $ = s => document.querySelector(s);
+const ESTACOES = ["Pedro Nolasco","Flexal","Fundão","Aricanga","Piraqueaçu","Colatina","Itapina","Mascarenhas","Baixo Guandu","Aimorés","Resplendor","Krenak","Conselheiro Pena","Barra do Cuieté","São Tomé do Rio Doce","Tumiritinga","Governador Valadares","Pedra Corrida","Periquito","Frederico Sellow","Ipaba","Intendente Câmara","Mário Carvalho","Antônio Dias","Desembargador Drumond","Itabira","João Monlevade","Rio Piracicaba","Dois Irmãos","Belo Horizonte"];
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function toast(t, ms) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', ms || 3500); }
+function el(tag, props, ...kids) { const e = document.createElement(tag); Object.assign(e, props || {}); kids.forEach(k => e.append(k)); return e; }
+
+// ---------------------------------------------------------------- cofre (celular)
+function cofreLer(nome) { try { return JSON.parse(N.ler(nome)); } catch (e) { return { s: 'erro', v: '' }; } }
+function cofreJson(nome, padrao) { const r = cofreLer(nome); if (r.s !== 'ok') return padrao; try { return JSON.parse(r.v); } catch (e) { return padrao; } }
+// guarda; se pedir PIN/digital, abre a tela do celular e tenta de novo sozinho
+function cofreGuardar(nome, valor, seguro) {
+  return new Promise(resolve => {
+    const tentar = () => {
+      const s = N.guardar(nome, valor, seguro);
+      if (s === 'lock') { window.__desbloqueado = () => { window.__desbloqueado = null; tentar(); }; N.desbloquear(); return; }
+      resolve(s);
+    };
+    tentar();
+  });
+}
+
+// ---------------------------------------------------------------- abas e controles
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => abrirAba(b.dataset.t));
+function abrirAba(t) {
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === t));
+  window.scrollTo(0, 0);
+}
+function seg(id, valor, onchange) {
+  const box = $(id);
+  const set = v => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { set(b.dataset.v); box.dataset.v = b.dataset.v; onchange && onchange(b.dataset.v); });
+  box.dataset.v = valor; set(valor);
+  return { get: () => box.dataset.v, set: v => { box.dataset.v = v; set(v); } };
+}
+function opcoes(sel, lista, valor) { sel.replaceChildren(...lista.map(([v, t]) => el('option', { value: v, textContent: t }))); if (valor !== undefined) sel.value = valor; }
+
+// ---------------------------------------------------------------- GitHub
+let repo = lsGet('repo', ''), token = '';
+function carregarToken() { const r = cofreLer('gh_token'); token = r.s === 'ok' ? r.v : ''; }
+async function gh(caminho, opt) {
+  if (!repo || !token) throw new Error('Configure o repositório e o token em ⚙ Opções.');
+  const r = await fetch('https://api.github.com/repos/' + repo + caminho, Object.assign({
+    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+  }, opt || {}));
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch (e) {} throw new Error('GitHub ' + r.status + (m ? ': ' + m : '')); }
+  return r.status === 204 ? null : r.json();
+}
+const dec = b64 => decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+const enc = txt => btoa(unescape(encodeURIComponent(txt)));
+async function lerArq(p) { const j = await gh('/contents/' + p + '?t=' + Date.now()); return { sha: j.sha, dados: JSON.parse(dec(j.content)) }; }
+
+// ---------------------------------------------------------------- MONITOR
+let cfg = null, cfgSha = null;
+const PADRAO = { ativo: true, origens: ['Pedro Nolasco'], destinos: ['Colatina'], datas: [], periodo: 'Diurna', qtd: 1, intervalo_min: 60, hora_ini: 0, hora_fim: 24, avisar_celular: true, repetir_aviso: false };
+let segPeriodo;
+function chipsToggle(boxId, lista, marcados) {
+  const box = $(boxId); box.replaceChildren();
+  lista.forEach(n => { const c = el('span', { className: 'chip' + (marcados.includes(n) ? ' on' : ''), textContent: n }); c.onclick = () => c.classList.toggle('on'); box.append(c); });
+}
+const marcadosDe = boxId => [...document.querySelectorAll(boxId + ' .chip.on')].map(c => c.textContent);
+function isoParaBr(iso) { const p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function brParaIso(br) { const p = br.split('/'); return p[2] + '-' + p[1] + '-' + p[0]; }
+let datasCfg = [];
+function desenharDatas() {
+  const box = $('#c_datas'); box.replaceChildren();
+  datasCfg.sort((a, b) => brParaIso(a).localeCompare(brParaIso(b)));
+  datasCfg.forEach(d => { const c = el('span', { className: 'chip on', textContent: d + '  ✕' }); c.onclick = () => { datasCfg = datasCfg.filter(x => x !== d); desenharDatas(); }; box.append(c); });
+}
+function montarFormCfg() {
+  $('#c_ativo').checked = cfg.ativo; $('#c_aviso').checked = cfg.avisar_celular; $('#c_repetir').checked = cfg.repetir_aviso;
+  chipsToggle('#c_origens', ESTACOES, cfg.origens); chipsToggle('#c_destinos', ESTACOES, cfg.destinos);
+  datasCfg = [...cfg.datas]; desenharDatas();
+  segPeriodo.set(/amb/i.test(cfg.periodo) ? 'Ambos' : /not/i.test(cfg.periodo) ? 'Noturna' : 'Diurna');
+  $('#c_qtd').value = String(cfg.qtd); $('#c_intervalo').value = String(cfg.intervalo_min);
+  $('#c_ini').value = String(cfg.hora_ini); $('#c_fim').value = String(cfg.hora_fim);
+}
+function lerFormCfg() {
+  return { ativo: $('#c_ativo').checked, origens: marcadosDe('#c_origens'), destinos: marcadosDe('#c_destinos'), datas: datasCfg,
+    periodo: segPeriodo.get(), qtd: +$('#c_qtd').value, intervalo_min: +$('#c_intervalo').value, hora_ini: +$('#c_ini').value,
+    hora_fim: +$('#c_fim').value, avisar_celular: $('#c_aviso').checked, repetir_aviso: $('#c_repetir').checked };
+}
+const ROT = { COM_LUGAR: '🟢 TEM LUGAR', SEM_LUGAR: 'Sem lugar', SEM_VENDA: '🟡 Venda fechada', ERRO: '🔴 Erro', LOGIN: '🔴 Login' };
+function quando(iso) { try { return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso || ''; } }
+async function atualizarEstado() {
+  $('#status').textContent = 'Carregando…';
+  try {
+    const { dados: e } = await lerArq('estado.json');
+    const lin = [];
+    lin.push('Última verificação: ' + (e.ultima_rodada ? quando(e.ultima_rodada) : 'ainda não rodou'));
+    if (e.situacao && e.situacao !== 'rodou') lin.push('Servidor: ' + e.situacao);
+    if (e.login) lin.push(e.login.ok ? 'Login na Vale: ✅ ok' : 'Login na Vale: ❌ ' + e.login.erro);
+    $('#status').textContent = lin.join('\n'); $('#status').style.whiteSpace = 'pre-line';
+    const box = $('#resultados'); box.replaceChildren();
+    const rs = e.resultados || [];
+    if (!rs.length) box.textContent = 'Nenhum resultado ainda.';
+    rs.forEach(r => {
+      const d = el('div', { className: 'res ' + r.codigo });
+      d.append(el('b', { textContent: r.origem + ' → ' + r.destino + ' · ' + r.data + ' · ' + r.periodo }), el('span', { textContent: (ROT[r.codigo] || r.codigo) + ' — ' + r.texto }));
+      if (r.codigo === 'COM_LUGAR') { const b = el('button', { className: 'b a', textContent: '🎫 Comprar essa', style: 'margin-top:8px' }); b.onclick = () => comprarDe(r); d.append(el('div'), b); }
+      box.append(d);
+    });
+  } catch (err) { $('#status').textContent = '⚠ ' + err.message; }
+}
+async function carregarCfg() {
+  try { const r = await lerArq('config.json'); cfg = Object.assign({}, PADRAO, r.dados); cfgSha = r.sha; }
+  catch (err) { cfg = Object.assign({}, PADRAO, lsGet('cfgLocal', {})); toast('Config do servidor: ' + err.message); }
+  montarFormCfg();
+}
+$('#btnSalvarCfg').onclick = async () => {
+  const nova = lerFormCfg();
+  if (!nova.origens.length || !nova.destinos.length) return toast('Escolha ao menos uma origem e um destino.');
+  try {
+    const j = await gh('/contents/config.json', { method: 'PUT', body: JSON.stringify({ message: 'config pelo app', content: enc(JSON.stringify(nova, null, 2) + '\n'), sha: cfgSha }) });
+    cfgSha = j.content.sha; cfg = nova; lsSet('cfgLocal', nova); toast('Salvo no servidor ✅');
+  } catch (err) { toast('Não salvou: ' + err.message, 6000); }
+};
+$('#btnAddData').onclick = () => { const v = $('#c_novadata').value; if (!v) return; const br = isoParaBr(v); if (!datasCfg.includes(br)) datasCfg.push(br); desenharDatas(); };
+$('#btnAtualizar').onclick = atualizarEstado;
+$('#btnAgora').onclick = async () => {
+  try {
+    const info = await gh('');
+    await gh('/actions/workflows/verificar.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: info.default_branch }) });
+    toast('Pedido enviado. Leva uns minutos; depois toque em Atualizar.', 5000);
+  } catch (err) { toast('Não consegui: ' + err.message, 6000); }
+};
+
+// ---------------------------------------------------------------- COMPRAR
+let segTipo, segPerIda, segPerVolta, dadosPass = { lista: [], email: '', telefone: '' }, editando = -1;
+function carregarPass() { const d = cofreJson('passageiros', null); if (d) dadosPass = Object.assign({ lista: [], email: '', telefone: '' }, d); }
+async function gravarPass() { const s = await cofreGuardar('passageiros', JSON.stringify(dadosPass), false); if (s !== 'ok') toast('Não guardei: ' + s); }
+function desenharPass() {
+  const box = $('#listaPass'); box.replaceChildren();
+  if (!dadosPass.lista.length) box.textContent = 'Nenhum passageiro ainda.';
+  dadosPass.lista.forEach((p, i) => {
+    const d = el('div', { className: 'pass' }); d.append(el('span', { textContent: p.nome }));
+    const bs = el('span'); const e = el('button', { className: 'b s', textContent: '✏', style: 'margin-right:6px' }); const x = el('button', { className: 'b d', textContent: '🗑' });
+    e.onclick = () => { editando = i; $('#p_nome').value = p.nome; $('#p_cpf').value = p.cpf; $('#p_nasc').value = p.nascimento; $('#p_rg').value = p.rg || ''; $('#p_tel').value = p.telefone || ''; $('#passTitulo').textContent = '✏ Editando ' + p.nome; $('#passTitulo').parentElement.open = true; };
+    x.onclick = async () => { if (confirm('Apagar ' + p.nome + '?')) { dadosPass.lista.splice(i, 1); await gravarPass(); desenharPass(); } };
+    bs.append(e, x); d.append(bs); box.append(d);
+  });
+  const sel = $('#v_pass'); const ant = sel.value;
+  opcoes(sel, dadosPass.lista.map((p, i) => [String(i), p.nome]));
+  if (ant) sel.value = ant;
+  $('#d_email').value = dadosPass.email || ''; $('#d_tel').value = dadosPass.telefone || '';
+}
+function limparPass() { editando = -1; ['#p_nome', '#p_cpf', '#p_nasc', '#p_rg', '#p_tel'].forEach(s => $(s).value = ''); $('#passTitulo').textContent = '+ Novo passageiro'; }
+$('#btnLimparPass').onclick = limparPass;
+$('#btnSalvarPass').onclick = async () => {
+  const p = { nome: $('#p_nome').value.trim(), cpf: $('#p_cpf').value.replace(/\D/g, ''), nascimento: $('#p_nasc').value.trim(), rg: $('#p_rg').value.replace(/\D/g, ''), telefone: $('#p_tel').value.replace(/\D/g, '') };
+  if (!p.nome || p.cpf.length !== 11 || !/^\d{2}\/\d{2}\/\d{4}$/.test(p.nascimento)) return toast('Confira: nome, CPF (11 números) e nascimento dd/mm/aaaa.');
+  if (editando >= 0) dadosPass.lista[editando] = p; else dadosPass.lista.push(p);
+  await gravarPass(); limparPass(); desenharPass(); toast('Passageiro salvo ✅');
+};
+$('#btnSalvarPadrao').onclick = async () => { dadosPass.email = $('#d_email').value.trim(); dadosPass.telefone = $('#d_tel').value.replace(/\D/g, ''); await gravarPass(); toast('Padrões salvos ✅'); };
+function carregarViagem() {
+  const v = lsGet('viagem', { tipo: 'ida', origem: 'Pedro Nolasco', destino: 'Colatina', dataida: '', perida: 'Diurna', datavolta: '', pervolta: 'Diurna' });
+  opcoes($('#v_origem'), ESTACOES.map(e => [e, e]), v.origem); opcoes($('#v_destino'), ESTACOES.map(e => [e, e]), v.destino);
+  segTipo = seg('#v_tipo', v.tipo, t => { $('#v_voltabox').style.display = t === 'ida_volta' ? 'block' : 'none'; });
+  segPerIda = seg('#v_perida', v.perida); segPerVolta = seg('#v_pervolta', v.pervolta);
+  $('#v_dataida').value = v.dataida; $('#v_datavolta').value = v.datavolta;
+  $('#v_voltabox').style.display = v.tipo === 'ida_volta' ? 'block' : 'none';
+}
+function lerViagem() { return { tipo: segTipo.get(), origem: $('#v_origem').value, destino: $('#v_destino').value, dataida: $('#v_dataida').value, perida: segPerIda.get(), datavolta: $('#v_datavolta').value, pervolta: segPerVolta.get() }; }
+function comprarDe(r) {
+  const v = lerViagem(); v.origem = r.origem; v.destino = r.destino; v.perida = r.periodo; v.dataida = brParaIso(r.data); lsSet('viagem', v); carregarViagem(); abrirAba('comp'); toast('Viagem preenchida. Confira o passageiro e toque em Abrir a Vale.');
+}
+$('#btnComprar').onclick = () => {
+  const v = lerViagem(); lsSet('viagem', v);
+  const p = dadosPass.lista[+$('#v_pass').value];
+  if (!p) return toast('Cadastre e escolha um passageiro.');
+  if (!v.dataida || (v.tipo === 'ida_volta' && !v.datavolta)) return toast('Escolha as datas.');
+  if (v.origem === v.destino) return toast('Origem e destino iguais.');
+  if (!dadosPass.email) return toast('Salve o e-mail padrão (o site exige).');
+  const compra = { tipo: v.tipo, origem: v.origem, destino: v.destino, ida: { data: isoParaBr(v.dataida), periodo: v.perida },
+    volta: v.tipo === 'ida_volta' ? { data: isoParaBr(v.datavolta), periodo: v.pervolta } : null, email: dadosPass.email,
+    passageiro: { nome: p.nome, cpf: p.cpf, nascimento: p.nascimento, rg: p.rg || p.cpf, telefone: p.telefone || dadosPass.telefone || '' } };
+  N.abrirVale(JSON.stringify(compra));
+};
+
+// ---------------------------------------------------------------- ATALHOS / CARTÃO
+function luhn(n) { let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; }
+function desenharCartao() {
+  const l4 = lsGet('last4', ''); const tem = N.existe('at_numcart');
+  $('#cartaoEstado').textContent = tem ? '🔒 Cartão guardado' + (l4 ? ': •••• ' + l4 : '') : 'Nenhum cartão guardado.';
+}
+$('#btnGuardarCartao').onclick = async () => {
+  const n = $('#a_cartao').value.replace(/\D/g, '');
+  if (n.length < 13 || n.length > 19) return toast('O número precisa ter de 13 a 19 dígitos.');
+  if (!luhn(n)) return toast('Esse número não parece válido. Confira se digitou certo.');
+  const s = await cofreGuardar('at_numcart', n, true);
+  if (s === 'ok') { lsSet('last4', n.slice(-4)); $('#a_cartao').value = ''; desenharCartao(); toast('Guardado no cofre ✅'); }
+  else if (s === 'semtela') toast('Configure um PIN, padrão ou digital no celular para usar o cofre.', 6000);
+  else toast('Não guardei: ' + s, 6000);
+};
+$('#btnApagarCartao').onclick = () => { if (confirm('Apagar o cartão do cofre?')) { N.apagar('at_numcart'); lsSet('last4', ''); desenharCartao(); } };
+function desenharAtalhos() {
+  const box = $('#listaAtal'); box.replaceChildren(); const nomes = lsGet('atalhos', []);
+  if (!nomes.length) box.textContent = 'Nenhum atalho extra.';
+  nomes.forEach(n => { const d = el('div', { className: 'pass' }); d.append(el('span', { textContent: '@' + n })); const x = el('button', { className: 'b d', textContent: '🗑' }); x.onclick = () => { N.apagar('at_' + n); lsSet('atalhos', lsGet('atalhos', []).filter(y => y !== n)); desenharAtalhos(); }; d.append(x); box.append(d); });
+}
+$('#btnAddAtal').onclick = async () => {
+  const n = $('#s_nome').value.trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, ''); const t = $('#s_texto').value;
+  if (!n || !t) return toast('Preencha o nome e o texto.');
+  if (n === 'numcart') return toast('@numcart é o cartão; guarde acima.');
+  const s = await cofreGuardar('at_' + n, t, false);
+  if (s !== 'ok') return toast('Não guardei: ' + s);
+  const l = lsGet('atalhos', []); if (!l.includes(n)) l.push(n); lsSet('atalhos', l); $('#s_nome').value = ''; $('#s_texto').value = ''; desenharAtalhos(); toast('Atalho @' + n + ' salvo ✅');
+};
+
+// ---------------------------------------------------------------- OPÇÕES
+$('#btnSalvarConexao').onclick = async () => {
+  repo = $('#o_repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, ''); lsSet('repo', repo);
+  const t = $('#o_token').value.trim();
+  if (t) { const s = await cofreGuardar('gh_token', t, false); if (s !== 'ok') return toast('Não guardei o token: ' + s); $('#o_token').value = ''; }
+  carregarToken();
+  try { const i = await gh(''); toast('Conectado a ' + i.full_name + ' ✅'); await carregarCfg(); await atualizarEstado(); }
+  catch (err) { toast('Falhou: ' + err.message, 6000); }
+};
+$('#btnSalvarNtfy').onclick = async () => { const s = await cofreGuardar('ntfy', $('#o_ntfy').value.trim(), false); toast(s === 'ok' ? 'Salvo ✅' : 'Não guardei: ' + s); };
+$('#btnTestarNtfy').onclick = async () => {
+  const r = cofreLer('ntfy'); if (r.s !== 'ok' || !r.v) return toast('Salve o topic antes.');
+  try { await fetch('https://ntfy.sh/' + encodeURIComponent(r.v), { method: 'POST', body: 'Teste do app Trem Vale: o aviso chegou!', headers: { 'Title': 'Teste', 'Priority': '4' } }); toast('Enviado. Olhe o app ntfy.'); }
+  catch (e) { toast('Não enviou: ' + e.message); }
+};
+
+// ---------------------------------------------------------------- início
+(function iniciar() {
+  segPeriodo = seg('#c_periodo', 'Diurna');
+  opcoes($('#c_qtd'), [1, 2, 3, 4, 5, 6].map(n => [String(n), n + (n === 1 ? ' passagem' : ' passagens')]));
+  const horas = Array.from({ length: 25 }, (_, h) => [String(h), h + 'h']);
+  opcoes($('#c_ini'), horas.slice(0, 24)); opcoes($('#c_fim'), horas);
+  carregarPass(); carregarViagem(); desenharPass(); desenharCartao(); desenharAtalhos();
+  $('#o_repo').value = repo;
+  const n = cofreLer('ntfy'); if (n.s === 'ok') $('#o_ntfy').value = n.v;
+  carregarToken();
+  cfg = Object.assign({}, PADRAO, lsGet('cfgLocal', {})); montarFormCfg();
+  if (repo && token) { carregarCfg(); atualizarEstado(); }
+  else { $('#status').textContent = 'Falta conectar ao servidor: abra ⚙ Opções e informe o repositório e o token.'; $('#resultados').textContent = '—'; }
+})();
+</script>
+</body>
+</html>
