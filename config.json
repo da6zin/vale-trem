@@ -1,9 +1,17 @@
 {
   "ativo": true,
-  "origens": ["Pedro Nolasco"],
-  "destinos": ["Colatina"],
-  "datas": [],
-  "periodo": "Diurna",
+  "origens": [
+    "Baixo Guandu",
+    "Aimorés"
+  ],
+  "destinos": [
+    "Pedro Nolasco"
+  ],
+  "datas": [
+    "29/12/2026",
+    "30/12/2026"
+  ],
+  "periodo": "Ambos",
   "qtd": 1,
   "intervalo_min": 60,
   "hora_ini": 0,
