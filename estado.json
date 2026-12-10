@@ -1,10 +1,10 @@
 {
- "ultima_rodada": "2026-12-10T03:05:48-03:00",
- "verificado_em": "2026-12-10T03:05:48-03:00",
+ "ultima_rodada": "2026-12-10T03:27:25-03:00",
+ "verificado_em": "2026-12-10T03:27:25-03:00",
  "situacao": "rodou",
  "login": {
   "ok": true,
-  "como": "login",
+  "como": "sessao",
   "erro": ""
  },
  "resultados": [
@@ -16,7 +16,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-10T03:02:50-03:00"
+   "quando": "2026-12-10T03:24:24-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -26,7 +26,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-10T03:03:18-03:00"
+   "quando": "2026-12-10T03:24:52-03:00"
   },
   {
    "origem": "Aimorés",
@@ -36,7 +36,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-10T03:03:39-03:00"
+   "quando": "2026-12-10T03:25:15-03:00"
   },
   {
    "origem": "Aimorés",
@@ -46,7 +46,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-10T03:04:07-03:00"
+   "quando": "2026-12-10T03:25:42-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -56,7 +56,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-10T03:04:29-03:00"
+   "quando": "2026-12-10T03:26:05-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -66,7 +66,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-10T03:05:04-03:00"
+   "quando": "2026-12-10T03:26:27-03:00"
   },
   {
    "origem": "Aimorés",
@@ -76,7 +76,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-10T03:05:26-03:00"
+   "quando": "2026-12-10T03:26:49-03:00"
   },
   {
    "origem": "Aimorés",
@@ -86,7 +86,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-10T03:05:48-03:00"
+   "quando": "2026-12-10T03:27:25-03:00"
   }
  ]
 }
