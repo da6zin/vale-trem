@@ -1,17 +1,92 @@
 {
- "ultima_rodada": "2026-12-11T07:57:32-03:00",
- "verificado_em": "2026-12-11T07:57:32-03:00",
+ "ultima_rodada": "2026-12-12T01:22:46-03:00",
+ "verificado_em": "2026-12-12T01:22:46-03:00",
  "situacao": "rodou",
  "login": {
-  "ok": false,
-  "como": "sessao",
-  "erro": "A sessão caiu no meio da rodada.",
-  "diag": {
-   "url": "https://tremdepassageiros.vale.com/login",
-   "titulo": "SGP - Vale",
-   "texto": "Sistema de Gestão de Passagens Log In Bem-vindo ao novo Portal do Trem de Passageiros. Para realizar seu acesso, será obrigatório realizar um novo cadastro. Recomendamos utilizar o mesmo e-mail cadastrado no portal anterior, pois isso facilitará a recuperação e consulta de passagens compradas anteriormente e que ainda não foram utilizadas. Clique em \"Entrar\", em seguida clique em \"Cadastre-se agora\" na parte inferior do modal crie seu novo acesso. Em caso de dúvidas, acesse o nosso guia do usuár"
-  }
+  "ok": true,
+  "como": "login",
+  "erro": ""
  },
- "resultados": [],
- "aviso_login": "2026-12-11T07:57:33-03:00"
+ "resultados": [
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-12T01:20:00-03:00"
+  },
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "ERRO",
+   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
+   "quando": "2026-12-12T01:20:28-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-12T01:20:50-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "29/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "ERRO",
+   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
+   "quando": "2026-12-12T01:21:18-03:00"
+  },
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-12T01:21:40-03:00"
+  },
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-12T01:22:02-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-12T01:22:24-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-12T01:22:46-03:00"
+  }
+ ]
 }
