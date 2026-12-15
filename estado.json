@@ -1,6 +1,6 @@
 {
- "ultima_rodada": "2026-12-14T12:48:50-03:00",
- "verificado_em": "2026-12-14T12:48:50-03:00",
+ "ultima_rodada": "2026-12-15T09:48:23-03:00",
+ "verificado_em": "2026-12-15T09:48:23-03:00",
  "situacao": "rodou",
  "login": {
   "ok": false,
@@ -13,5 +13,5 @@
   }
  },
  "resultados": [],
- "aviso_login": "2026-12-14T12:48:50-03:00"
+ "aviso_login": "2026-12-15T09:48:30-03:00"
 }
