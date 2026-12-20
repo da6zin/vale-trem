@@ -1,10 +1,10 @@
 {
- "ultima_rodada": "2026-12-20T15:33:12-03:00",
- "verificado_em": "2026-12-20T15:33:12-03:00",
+ "ultima_rodada": "2026-12-20T19:32:00-03:00",
+ "verificado_em": "2026-12-20T19:32:00-03:00",
  "situacao": "rodou",
  "login": {
   "ok": false,
-  "como": "sessao",
+  "como": "login",
   "erro": "A sessão caiu no meio da rodada.",
   "diag": {
    "url": "https://tremdepassageiros.vale.com/login",
