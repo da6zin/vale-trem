@@ -1,92 +1,17 @@
 {
- "ultima_rodada": "2026-12-22T23:34:06-03:00",
- "verificado_em": "2026-12-22T23:34:06-03:00",
+ "ultima_rodada": "2026-12-23T07:17:08-03:00",
+ "verificado_em": "2026-12-23T07:17:08-03:00",
  "situacao": "rodou",
  "login": {
-  "ok": true,
-  "como": "login",
-  "erro": ""
- },
- "resultados": [
-  {
-   "origem": "Baixo Guandu",
-   "destino": "Pedro Nolasco",
-   "data": "29/12/2026",
-   "periodo": "Diurna",
-   "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-22T23:31:15-03:00"
-  },
-  {
-   "origem": "Baixo Guandu",
-   "destino": "Pedro Nolasco",
-   "data": "29/12/2026",
-   "periodo": "Noturna",
-   "qtd": 1,
-   "codigo": "ERRO",
-   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-22T23:31:42-03:00"
-  },
-  {
-   "origem": "Aimorés",
-   "destino": "Pedro Nolasco",
-   "data": "29/12/2026",
-   "periodo": "Diurna",
-   "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-22T23:32:04-03:00"
-  },
-  {
-   "origem": "Aimorés",
-   "destino": "Pedro Nolasco",
-   "data": "29/12/2026",
-   "periodo": "Noturna",
-   "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas não dá para escolher passagens (sem lugar).",
-   "quando": "2026-12-22T23:32:27-03:00"
-  },
-  {
-   "origem": "Baixo Guandu",
-   "destino": "Pedro Nolasco",
-   "data": "30/12/2026",
-   "periodo": "Diurna",
-   "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-22T23:32:49-03:00"
-  },
-  {
-   "origem": "Baixo Guandu",
-   "destino": "Pedro Nolasco",
-   "data": "30/12/2026",
-   "periodo": "Noturna",
-   "qtd": 1,
-   "codigo": "COM_LUGAR",
-   "texto": "TEM PASSAGEM! Baixo Guandu → Pedro Nolasco em 30/12/2026 (Noturna). Econômico: sem assentos | Executivo: 1 livre(s)",
-   "quando": "2026-12-22T23:33:17-03:00"
-  },
-  {
-   "origem": "Aimorés",
-   "destino": "Pedro Nolasco",
-   "data": "30/12/2026",
-   "periodo": "Diurna",
-   "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-22T23:33:39-03:00"
-  },
-  {
-   "origem": "Aimorés",
-   "destino": "Pedro Nolasco",
-   "data": "30/12/2026",
-   "periodo": "Noturna",
-   "qtd": 1,
-   "codigo": "COM_LUGAR",
-   "texto": "TEM PASSAGEM! Aimorés → Pedro Nolasco em 30/12/2026 (Noturna). Econômico: sem assentos | Executivo: 1 livre(s)",
-   "quando": "2026-12-22T23:34:06-03:00"
+  "ok": false,
+  "como": "sessao",
+  "erro": "A sessão caiu no meio da rodada.",
+  "diag": {
+   "url": "https://tremdepassageiros.vale.com/login",
+   "titulo": "SGP - Vale",
+   "texto": "Sistema de Gestão de Passagens Log In Boas-vindas ao SGP - Sistema de Gestão de Passagens! Insira suas informações para continuar. Entrar Passagens Comprar Passagens Consultar Passagens"
   }
- ]
+ },
+ "resultados": [],
+ "aviso_login": "2026-12-23T07:17:09-03:00"
 }
