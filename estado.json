@@ -1,6 +1,6 @@
 {
- "ultima_rodada": "2026-12-25T16:58:42-03:00",
- "verificado_em": "2026-12-25T16:58:42-03:00",
+ "ultima_rodada": "2026-12-25T21:13:12-03:00",
+ "verificado_em": "2026-12-25T21:13:12-03:00",
  "situacao": "rodou",
  "login": {
   "ok": true,
@@ -16,7 +16,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-25T16:55:50-03:00"
+   "quando": "2026-12-25T21:10:19-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -24,9 +24,9 @@
    "data": "29/12/2026",
    "periodo": "Noturna",
    "qtd": 1,
-   "codigo": "ERRO",
-   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-25T16:56:18-03:00"
+   "codigo": "COM_LUGAR",
+   "texto": "TEM PASSAGEM! Baixo Guandu → Pedro Nolasco em 29/12/2026 (Noturna). Econômico: 1 livre(s) | Executivo: sem assentos",
+   "quando": "2026-12-25T21:10:55-03:00"
   },
   {
    "origem": "Aimorés",
@@ -36,7 +36,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-25T16:56:45-03:00"
+   "quando": "2026-12-25T21:11:22-03:00"
   },
   {
    "origem": "Aimorés",
@@ -44,9 +44,9 @@
    "data": "29/12/2026",
    "periodo": "Noturna",
    "qtd": 1,
-   "codigo": "ERRO",
-   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-25T16:57:13-03:00"
+   "codigo": "COM_LUGAR",
+   "texto": "TEM PASSAGEM! Aimorés → Pedro Nolasco em 29/12/2026 (Noturna). Econômico: 2 livre(s) | Executivo: sem assentos",
+   "quando": "2026-12-25T21:11:44-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -56,7 +56,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-25T16:57:35-03:00"
+   "quando": "2026-12-25T21:12:06-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -66,7 +66,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-25T16:57:57-03:00"
+   "quando": "2026-12-25T21:12:28-03:00"
   },
   {
    "origem": "Aimorés",
@@ -76,7 +76,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-25T16:58:20-03:00"
+   "quando": "2026-12-25T21:12:50-03:00"
   },
   {
    "origem": "Aimorés",
@@ -86,7 +86,7 @@
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-25T16:58:42-03:00"
+   "quando": "2026-12-25T21:13:12-03:00"
   }
  ]
 }
