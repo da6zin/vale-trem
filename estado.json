@@ -1,6 +1,6 @@
 {
- "ultima_rodada": "2026-12-26T15:18:17-03:00",
- "verificado_em": "2026-12-26T15:18:17-03:00",
+ "ultima_rodada": "2026-12-26T19:03:50-03:00",
+ "verificado_em": "2026-12-26T19:03:50-03:00",
  "situacao": "rodou",
  "login": {
   "ok": true,
@@ -16,7 +16,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-26T15:15:13-03:00"
+   "quando": "2026-12-26T19:00:46-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -26,7 +26,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-26T15:15:41-03:00"
+   "quando": "2026-12-26T19:01:14-03:00"
   },
   {
    "origem": "Aimorés",
@@ -36,7 +36,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-26T15:16:09-03:00"
+   "quando": "2026-12-26T19:01:42-03:00"
   },
   {
    "origem": "Aimorés",
@@ -46,37 +46,37 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-26T15:16:37-03:00"
+   "quando": "2026-12-26T19:02:09-03:00"
   },
   {
    "origem": "Baixo Guandu",
-   "destino": "Pedro Nolasco",
-   "data": "30/12/2026",
-   "periodo": "Diurna",
-   "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-26T15:16:59-03:00"
-  },
-  {
-   "origem": "Baixo Guandu",
-   "destino": "Pedro Nolasco",
-   "data": "30/12/2026",
-   "periodo": "Noturna",
-   "qtd": 1,
-   "codigo": "ERRO",
-   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-26T15:17:27-03:00"
-  },
-  {
-   "origem": "Aimorés",
    "destino": "Pedro Nolasco",
    "data": "30/12/2026",
    "periodo": "Diurna",
    "qtd": 1,
    "codigo": "SEM_LUGAR",
    "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-26T15:17:49-03:00"
+   "quando": "2026-12-26T19:02:32-03:00"
+  },
+  {
+   "origem": "Baixo Guandu",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Noturna",
+   "qtd": 1,
+   "codigo": "ERRO",
+   "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
+   "quando": "2026-12-26T19:03:00-03:00"
+  },
+  {
+   "origem": "Aimorés",
+   "destino": "Pedro Nolasco",
+   "data": "30/12/2026",
+   "periodo": "Diurna",
+   "qtd": 1,
+   "codigo": "SEM_LUGAR",
+   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
+   "quando": "2026-12-26T19:03:22-03:00"
   },
   {
    "origem": "Aimorés",
@@ -86,7 +86,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-26T15:18:17-03:00"
+   "quando": "2026-12-26T19:03:49-03:00"
   }
  ]
 }
