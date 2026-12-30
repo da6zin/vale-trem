@@ -1,10 +1,10 @@
 {
- "ultima_rodada": "2026-12-30T14:45:57-03:00",
- "verificado_em": "2026-12-30T14:45:57-03:00",
+ "ultima_rodada": "2026-12-30T20:41:57-03:00",
+ "verificado_em": "2026-12-30T20:41:57-03:00",
  "situacao": "rodou",
  "login": {
   "ok": true,
-  "como": "login",
+  "como": "sessao",
   "erro": ""
  },
  "resultados": [
@@ -14,9 +14,9 @@
    "data": "30/12/2026",
    "periodo": "Diurna",
    "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas não apareceu o período Diurna (indisponível ou o site demorou).",
-   "quando": "2026-12-30T14:44:31-03:00"
+   "codigo": "SEM_VENDA",
+   "texto": "30/12/2026 está bloqueado no calendário (venda ainda não aberta).",
+   "quando": "2026-12-30T20:41:35-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -24,9 +24,9 @@
    "data": "30/12/2026",
    "periodo": "Noturna",
    "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas não apareceu o período Noturna (indisponível ou o site demorou).",
-   "quando": "2026-12-30T14:44:59-03:00"
+   "codigo": "SEM_VENDA",
+   "texto": "30/12/2026 está bloqueado no calendário (venda ainda não aberta).",
+   "quando": "2026-12-30T20:41:43-03:00"
   },
   {
    "origem": "Aimorés",
@@ -34,9 +34,9 @@
    "data": "30/12/2026",
    "periodo": "Diurna",
    "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas não apareceu o período Diurna (indisponível ou o site demorou).",
-   "quando": "2026-12-30T14:45:28-03:00"
+   "codigo": "SEM_VENDA",
+   "texto": "30/12/2026 está bloqueado no calendário (venda ainda não aberta).",
+   "quando": "2026-12-30T20:41:50-03:00"
   },
   {
    "origem": "Aimorés",
@@ -44,9 +44,9 @@
    "data": "30/12/2026",
    "periodo": "Noturna",
    "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas não apareceu o período Noturna (indisponível ou o site demorou).",
-   "quando": "2026-12-30T14:45:57-03:00"
+   "codigo": "SEM_VENDA",
+   "texto": "30/12/2026 está bloqueado no calendário (venda ainda não aberta).",
+   "quando": "2026-12-30T20:41:57-03:00"
   }
  ]
 }
