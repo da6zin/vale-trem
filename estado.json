@@ -1,6 +1,6 @@
 {
- "ultima_rodada": "2026-12-29T17:52:11-03:00",
- "verificado_em": "2026-12-29T17:52:11-03:00",
+ "ultima_rodada": "2026-12-29T22:56:29-03:00",
+ "verificado_em": "2026-12-29T22:56:29-03:00",
  "situacao": "rodou",
  "login": {
   "ok": true,
@@ -16,7 +16,7 @@
    "qtd": 1,
    "codigo": "SEM_VENDA",
    "texto": "29/12/2026 está bloqueado no calendário (venda ainda não aberta).",
-   "quando": "2026-12-29T17:50:22-03:00"
+   "quando": "2026-12-29T22:54:25-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -26,7 +26,7 @@
    "qtd": 1,
    "codigo": "SEM_VENDA",
    "texto": "29/12/2026 está bloqueado no calendário (venda ainda não aberta).",
-   "quando": "2026-12-29T17:50:30-03:00"
+   "quando": "2026-12-29T22:54:33-03:00"
   },
   {
    "origem": "Aimorés",
@@ -36,7 +36,7 @@
    "qtd": 1,
    "codigo": "SEM_VENDA",
    "texto": "29/12/2026 está bloqueado no calendário (venda ainda não aberta).",
-   "quando": "2026-12-29T17:50:37-03:00"
+   "quando": "2026-12-29T22:54:40-03:00"
   },
   {
    "origem": "Aimorés",
@@ -46,7 +46,7 @@
    "qtd": 1,
    "codigo": "SEM_VENDA",
    "texto": "29/12/2026 está bloqueado no calendário (venda ainda não aberta).",
-   "quando": "2026-12-29T17:50:44-03:00"
+   "quando": "2026-12-29T22:54:48-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -54,9 +54,9 @@
    "data": "30/12/2026",
    "periodo": "Diurna",
    "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas sem lugar. Econômico: sem assentos | Executivo: sem assentos",
-   "quando": "2026-12-29T17:51:06-03:00"
+   "codigo": "COM_LUGAR",
+   "texto": "TEM PASSAGEM! Baixo Guandu → Pedro Nolasco em 30/12/2026 (Diurna). Econômico: 1 livre(s) | Executivo: 2 livre(s)",
+   "quando": "2026-12-29T22:55:10-03:00"
   },
   {
    "origem": "Baixo Guandu",
@@ -66,7 +66,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-29T17:51:34-03:00"
+   "quando": "2026-12-29T22:55:38-03:00"
   },
   {
    "origem": "Aimorés",
@@ -74,9 +74,9 @@
    "data": "30/12/2026",
    "periodo": "Diurna",
    "qtd": 1,
-   "codigo": "SEM_LUGAR",
-   "texto": "Dia liberado, mas não dá para escolher passagens (sem lugar).",
-   "quando": "2026-12-29T17:51:44-03:00"
+   "codigo": "COM_LUGAR",
+   "texto": "TEM PASSAGEM! Aimorés → Pedro Nolasco em 30/12/2026 (Diurna). Econômico: 2 livre(s) | Executivo: sem assentos",
+   "quando": "2026-12-29T22:56:00-03:00"
   },
   {
    "origem": "Aimorés",
@@ -86,7 +86,7 @@
    "qtd": 1,
    "codigo": "ERRO",
    "texto": "Não deu para ter certeza (sem aviso no celular). Econômico: não consegui abrir esta classe | Executivo: não consegui abrir esta classe",
-   "quando": "2026-12-29T17:52:11-03:00"
+   "quando": "2026-12-29T22:56:28-03:00"
   }
  ]
 }
